@@ -2040,6 +2040,19 @@ const parrot=`<g class="ms-bob"><ellipse cx="0" cy="-14" rx="10" ry="14" fill="#
 const foot=`<g><ellipse cx="0" cy="0" rx="10" ry="18" fill="#c8a165"/>${[-8,-3,2,7].map(x=>`<circle cx="${x}" cy="-22" r="3" fill="#c8a165"/>`).join('')}</g>`;
 const medal=`<g><path d="M-14,-60 L0,-30 L14,-60" stroke="#c62828" stroke-width="8" fill="none"/><circle cx="0" cy="-16" r="18" fill="#ffd54f" stroke="#f9a825" stroke-width="3"/><text x="0" y="-10" text-anchor="middle" font-size="16" font-weight="900" fill="#e65100">1</text></g>`;
 const bar=`<g><rect x="-110" y="-100" width="6" height="100" fill="#90a4ae"/><rect x="104" y="-100" width="6" height="100" fill="#90a4ae"/><rect x="-110" y="-100" width="220" height="5" fill="#ffca28"/></g>`;
+const PIC={'艙':G.emo(["#fff3e0", "#ffe0b2"],[["🚢", 200, 110, 120, "ms-bob", "船"], ["🧑", 265, 115, 34, "ms-hop"]],"船艙"),
+ '暈':G.emo(["#e3f2fd", "#bbdefb"],[["🥴", 150, 105, 90, "ms-shake"], ["🌊", 285, 140, 70, "ms-bob"], ["💫", 150, 35, 40, "ms-tw"]],"暈船"),
+ '烈':G.emo(["#78909c", "#37474f"],[["🌊", 110, 140, 90, "ms-shake"], ["🌊", 290, 140, 90, "ms-shake", 0, 0.25], ["⛵", 200, 90, 60, "ms-shake"]],"劇烈搖動"),
+ '捲':G.emo(["#78909c", "#37474f"],[["🌪️", 190, 110, 110, "ms-shake"], ["⛵", 305, 75, 40, "ms-fly"]],"海浪捲起"),
+ '獸':G.emo(["#ede7f6", "#d1c4e9"],[["🐯", 130, 115, 80, "ms-hop", "老虎"], ["🐺", 270, 115, 80, "ms-hop", "狼", 0.4]],"野獸"),
+ '擱':G.emo(["#b3e5fc", "#4fc3f7"],[["🚢", 200, 110, 100, "ms-shake", "船"], ["🪨", 200, 175, 60, ""]],"擱淺"),
+ '礁':G.emo(["#b3e5fc", "#4fc3f7"],[["🪨", 150, 145, 90, ""], ["🪨", 250, 155, 70, ""], ["🌊", 200, 85, 60, "ms-bob"], ["🦀", 320, 180, 40, "ms-goR"]],"礁岩"),
+ '筏':G.emo(["#b3e5fc", "#4fc3f7"],[["🪵", 140, 150, 60, "ms-bob"], ["🪵", 200, 150, 60, "ms-bob", 0, 0.2], ["🪵", 260, 150, 60, "ms-bob", 0, 0.4], ["🧔", 200, 95, 56, "ms-bob", "魯賓遜"]],"木筏"),
+ '塌':G.emo(["#e3f2fd", "#bbdefb"],[["🏚️", 200, 110, 100, "ms-shake"], ["🪨", 110, 170, 40, "ms-fall"], ["🪨", 290, 170, 40, "ms-fall", 0, 0.6]],"洞頂倒塌"),
+ '捏':G.emo(["#e8f5e9", "#c8e6c9"],[["🤏", 140, 110, 80, "ms-pulse"], ["🏺", 265, 115, 80, "ms-bob", "陶罐"]],"把泥土捏成罐子"),
+ '臼':G.emo(["#fce4ec", "#f8bbd0"],[["🌾", 130, 110, 70, "ms-sway", "麥子"], ["🥣", 260, 120, 80, "ms-shake", "木臼"]],"木臼磨麥子"),
+ '爐':G.emo(["#ede7f6", "#d1c4e9"],[["🔥", 140, 120, 80, "ms-pulse", "烤爐"], ["🍞", 265, 120, 70, "ms-hop", "麵包"]],"烤爐"),
+ '欲':G.emo(["#b3e5fc", "#4fc3f7"],[["🛶", 200, 130, 90, "ms-bob", "獨木舟"], ["🤩", 300, 55, 50, "ms-hop"]],"躍躍欲試")};
 return {id:'5-12',
 chapters:[
 {name:'第一章　課文〈荒島上的國王〉',short:'課文',intro:'魯賓遜坐船遇到暴風雨，被沖上一座沒有人的孤島。他要怎麼活下去？我們跟著他一起冒險！',pages:[
@@ -2065,19 +2078,19 @@ chapters:[
  B.quiz({q:'這個故事最後，沙灘上出現了什麼？',opts:['一個人的腳印','一艘大船','一隻老虎'],a:0,ex:'沙灘上突然出現一個人的腳印……'}),
 ]},
 {name:'第二章　生字教室',short:'生字',intro:'一起認識這一課的生字！',pages:[
- B.char({c:'艙',z:'ㄘㄤ',bu:'舟',n:16,how:'船艙的艙。',w:['船艙','機艙'],s:'我從船艙走出來。',pic:sunset+P(200,170,1.2,G.oldShip())}),
- B.char({c:'暈',z:'ㄩㄣ',bu:'日',n:13,how:'暈船的暈。',w:['暈船','頭暈'],s:'我因為暈船，吐了又吐。',pic:sunset+P(200,170,1.2,G.oldShip())}),
- B.char({c:'烈',z:'ㄌㄧㄝˋ',bu:'火',n:10,how:'劇烈的烈。',w:['劇烈','烈日'],s:'船身劇烈搖動。',pic:G.stormSea()}),
- B.char({c:'捲',z:'ㄐㄩㄢˇ',bu:'手',n:11,how:'捲起的捲。',w:['捲起','捲髮'],s:'海浪把船捲起又拋入海中。',pic:G.stormSea()}),
- B.char({c:'獸',z:'ㄕㄡˋ',bu:'犬',n:19,how:'野獸的獸。',w:['野獸','鳥獸'],s:'有可怕的野獸嗎？',pic:island}),
- B.char({c:'擱',z:'ㄍㄜ',bu:'手',n:17,how:'擱淺的擱。',w:['擱淺'],s:'游向擱淺在礁岩上的船。',pic:island}),
- B.char({c:'礁',z:'ㄐㄧㄠ',bu:'石',n:17,how:'礁岩的礁。',w:['礁岩','礁石'],s:'船擱淺在礁岩上。',pic:island}),
- B.char({c:'筏',z:'ㄈㄚˊ',bu:'竹',n:12,how:'木筏的筏。',w:['木筏','竹筏'],s:'我把木板綁在一起做出木筏。',pic:island+P(200,168,1.4,raft)}),
- B.char({c:'塌',z:'ㄊㄚ',bu:'土',n:13,how:'倒塌的塌。',w:['倒塌'],s:'一場地震讓洞頂倒塌。',pic:island}),
- B.char({c:'捏',z:'ㄋㄧㄝ',bu:'手',n:10,how:'用手指捏的捏。',w:['捏陶','捏造'],s:'我將泥土捏成瓶瓶罐罐。',pic:island+P(200,226,1,rob({pose:'hold'}))}),
- B.char({c:'臼',z:'ㄐㄧㄡˋ',bu:'臼',n:6,how:'木臼的臼。',w:['木臼','石臼'],s:'把木頭挖成木臼研磨麥子。',pic:island}),
- B.char({c:'爐',z:'ㄌㄨˊ',bu:'火',n:20,how:'烤爐的爐。',w:['烤爐','火爐'],s:'用石塊堆成簡陋的烤爐。',pic:island+P(200,206,1.4,oven)}),
- B.char({c:'欲',z:'ㄩˋ',bu:'欠',n:11,how:'躍躍欲試的欲。',w:['躍躍欲試'],s:'一顆想探險的心躍躍欲試。',tip:'躍躍欲試：心裡很想試試看。',pic:island+P(200,226,1,rob({pose:'up'}))}),
+ B.char({c:'艙',z:'ㄘㄤ',bu:'舟',n:16,how:'船艙的艙。',w:['船艙','機艙'],s:'我從船艙走出來。',pic:PIC['艙']}),
+ B.char({c:'暈',z:'ㄩㄣ',bu:'日',n:13,how:'暈船的暈。',w:['暈船','頭暈'],s:'我因為暈船，吐了又吐。',pic:PIC['暈']}),
+ B.char({c:'烈',z:'ㄌㄧㄝˋ',bu:'火',n:10,how:'劇烈的烈。',w:['劇烈','烈日'],s:'船身劇烈搖動。',pic:PIC['烈']}),
+ B.char({c:'捲',z:'ㄐㄩㄢˇ',bu:'手',n:11,how:'捲起的捲。',w:['捲起','捲髮'],s:'海浪把船捲起又拋入海中。',pic:PIC['捲']}),
+ B.char({c:'獸',z:'ㄕㄡˋ',bu:'犬',n:19,how:'野獸的獸。',w:['野獸','鳥獸'],s:'有可怕的野獸嗎？',pic:PIC['獸']}),
+ B.char({c:'擱',z:'ㄍㄜ',bu:'手',n:17,how:'擱淺的擱。',w:['擱淺'],s:'游向擱淺在礁岩上的船。',pic:PIC['擱']}),
+ B.char({c:'礁',z:'ㄐㄧㄠ',bu:'石',n:17,how:'礁岩的礁。',w:['礁岩','礁石'],s:'船擱淺在礁岩上。',pic:PIC['礁']}),
+ B.char({c:'筏',z:'ㄈㄚˊ',bu:'竹',n:12,how:'木筏的筏。',w:['木筏','竹筏'],s:'我把木板綁在一起做出木筏。',pic:PIC['筏']}),
+ B.char({c:'塌',z:'ㄊㄚ',bu:'土',n:13,how:'倒塌的塌。',w:['倒塌'],s:'一場地震讓洞頂倒塌。',pic:PIC['塌']}),
+ B.char({c:'捏',z:'ㄋㄧㄝ',bu:'手',n:10,how:'用手指捏的捏。',w:['捏陶','捏造'],s:'我將泥土捏成瓶瓶罐罐。',pic:PIC['捏']}),
+ B.char({c:'臼',z:'ㄐㄧㄡˋ',bu:'臼',n:6,how:'木臼的臼。',w:['木臼','石臼'],s:'把木頭挖成木臼研磨麥子。',pic:PIC['臼']}),
+ B.char({c:'爐',z:'ㄌㄨˊ',bu:'火',n:20,how:'烤爐的爐。',w:['烤爐','火爐'],s:'用石塊堆成簡陋的烤爐。',pic:PIC['爐']}),
+ B.char({c:'欲',z:'ㄩˋ',bu:'欠',n:11,how:'躍躍欲試的欲。',w:['躍躍欲試'],s:'一顆想探險的心躍躍欲試。',tip:'躍躍欲試：心裡很想試試看。',pic:PIC['欲']}),
  B.quiz({q:'小挑戰：船「（　）淺」在礁岩上，要填哪個字？',big:'（　）淺',opts:['擱','閣','格'],a:0,ex:'擱淺：船卡在淺灘或礁岩上動不了，用手字旁的擱。'}),
 ]},
 {name:'第三章　修辭教室：譬喻、心情折線圖、認識絕句',short:'修辭',intro:'作者把雲彩比成畫，把自己比成國王！我們還要用「心情折線圖」看懂魯賓遜的心，再認識古典詩「絕句」。',pages:[
@@ -2238,6 +2251,8 @@ function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));sho
 const G={};
 G.P=(x,y,s,content,o)=>{o=o||{};return `<g class="${o.cls||''}" ${o.style?`style="${o.style}"`:''}><g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${content}</g>${o.lab?G.label(x+(o.lx||0),y+(o.ly==null?16:o.ly),o.lab):''}</g>`};
 G.st=(k,inner,tag)=>`<g class="st" data-k="${k}">${inner}</g>`;
+G.emo=(bg,items,word,sub)=>{const B2=Array.isArray(bg)?`<defs><linearGradient id="eg${bg[0].slice(1)}${bg[1].slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="250" fill="url(#eg${bg[0].slice(1)}${bg[1].slice(1)})"/>`:bg;
+ return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}"><text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text></g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
 G.label=(x,y,t,o)=>{o=o||{};const w=[...t].length*15+16;return `<g><rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" fill="${o.bg||'#fff'}" stroke="${o.c||'#6b4423'}" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="${o.tc||'#3b2010'}">${esc(t)}</text></g>`};
 G.bubble=(x,y,w,lines,tx,ty,o)=>{o=o||{};const fs=o.fs||17,lh=fs+5,h=lines.length*lh+14;
  const tail=o.think?`<circle cx="${(x+tx)/2}" cy="${(y+h+ty)/2}" r="5" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="3" fill="#fff" stroke="#555" stroke-width="2"/>`:`<path d="M${x-10},${y+h-2} L${tx},${ty} L${x+10},${y+h-2}Z" fill="#fff" stroke="#555" stroke-width="2"/>`;
@@ -2477,7 +2492,7 @@ B.char=o=>{
  return {t:'char',title:`生字「${PL(o.c)}」`,stage,panel,steps,endWait:900}};
 /* 考考你：唸題目、唸選項，停 2 秒，再說答案 */
 B.quiz=o=>{
- const stage=o.pic?`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${o.pic}</svg>`:o.big?`<div class="ms-center"><div class="ms-qbig">${R(o.big)}</div></div>`:`<div class="ms-center"><div class="ms-seal" style="transform:none">？</div><div class="ms-done">${R('想一想')}</div></div>`;
+ const stage=o.pic?`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${o.pic}</svg>`:o.big?`<div class="ms-center"><div class="ms-qbig">${R(o.big)}</div></div>`:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${G.emo(['#fff8e1','#ffe0b2'],[['🤔',200,110,110,'ms-bob'],['❓',85,60,50,'ms-tw'],['❓',315,65,46,'ms-tw',0,.6],['💡',315,165,44,'ms-pulse',0,1],['✏️',85,165,40,'ms-hop',0,.3]],'想一想')}</svg>`;
  const panel=`<div class="ms-gu" style="text-align:center"><span class="ms-lb">考考你</span><div class="ms-row ms-qtext">${R(o.q)}</div><div class="ms-opts">${o.opts.map((x,k)=>`<span data-o="${k}"><i>${k+1}</i>${R(x)}</span>`).join('')}</div></div><div class="ms-note ms-ex" style="visibility:hidden;color:#1b5e20">${R(o.ex||'')}</div>`;
  const steps=[{s:'考考你：'+(o.say||o.q)}];
  o.opts.forEach((x,k)=>steps.push({s:`第${k+1}個，${x}`,fn:()=>{qa('.ms-opts span',ov).forEach(e=>e.classList.toggle('cur',+e.dataset.o===k))}}));
@@ -2641,6 +2656,14 @@ body.zy-off #msOv rt{display:none}
 #msOv .st.on .ms-draw,#msOv .ms-draw.on{animation:msDraw 1.4s ease-out forwards}
 @keyframes msDraw{to{stroke-dashoffset:0}}
 #msOv .ms-upDown{animation:msUD 2s ease-in-out infinite}
+#msOv .ms-shake{animation:msShake .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#msOv .ms-pulse{animation:msPls 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#msOv .ms-fall{animation:msFall 2.2s ease-in infinite}
+#msOv .ms-sway{animation:msSway 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes msShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-3deg)}75%{transform:translateX(4px) rotate(3deg)}}
+@keyframes msPls{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes msFall{0%{transform:translateY(-60px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+@keyframes msSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 @keyframes msUD{50%{transform:translateY(-40px)}}
 #dTeach{animation:msPulse 1.3s infinite;box-shadow:0 0 0 3px #ffd54a;font-size:1.08em}
 `;
@@ -2742,6 +2765,32 @@ function close(){
 }
 W.MS={open,close};
 D.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#dTeach');if(b){e.preventDefault();e.stopPropagation();open()}},true);
+})();
+
+/* ===== 名師教室：文字太多時自動縮小，不會被遮住 ===== */
+(function(){let busy=0;
+ function fit(){busy=0;document.querySelectorAll('#msOv .ms-right').forEach(box=>{const kids=[...box.children];if(!kids.length)return;kids.forEach(e=>e.style.zoom='');
+  for(let n=0;n<4;n++){if(box.scrollHeight<=box.clientHeight+3)break;const cur=parseFloat(kids[0].style.zoom||1);const f=Math.max(.55,cur*(box.clientHeight-6)/box.scrollHeight);if(f>=cur-.005)break;kids.forEach(e=>e.style.zoom=f.toFixed(3))}})}
+ function req(){if(!busy){busy=1;requestAnimationFrame(()=>setTimeout(fit,40))}}
+ addEventListener('resize',req);
+ new MutationObserver(m=>{if(m.some(r=>!(r.target.closest&&r.target.closest('.ms-right')&&r.type==='attributes'&&r.attributeName==='style')))req()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+})();
+
+</script>
+<script>
+/* ===== 自動縮放：題目一定完整顯示，不需要往下捲 ===== */
+(function(){
+  const MIN=.6;let busy=0;
+  function fit(){busy=0;const sb=[...document.querySelectorAll('#app .screen .stagebody')].pop();if(!sb)return;
+    const kids=[...sb.children].filter(e=>!e.classList.contains('dockbar'));if(!kids.length)return;
+    kids.forEach(e=>e.style.zoom='');
+    for(let n=0;n<3;n++){const over=sb.scrollHeight-sb.clientHeight;if(over<=4)break;
+      const cur=parseFloat(kids[0].style.zoom||1);const f=Math.max(MIN,cur*(sb.clientHeight-8)/sb.scrollHeight);
+      if(f>=cur-.005)break;kids.forEach(e=>e.style.zoom=f.toFixed(3))}}
+  function req(){if(!busy){busy=1;requestAnimationFrame(()=>setTimeout(fit,30))}}
+  addEventListener('resize',req);
+  const go=()=>{const app=document.getElementById('app');if(!app)return setTimeout(go,200);new MutationObserver(req).observe(app,{childList:true,subtree:true,characterData:true});req()};go();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(req);
 })();
 
 </script>

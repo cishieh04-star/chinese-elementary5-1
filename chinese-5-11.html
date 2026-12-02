@@ -2041,6 +2041,19 @@ const hut=`<rect width="400" height="250" fill="#263238"/><path d="M0,40 Q200,-1
 const fire=`<g class="ms-tw"><path d="M-16,0 Q-10,-30 0,-44 Q10,-30 16,0Z" fill="#ff7043"/><path d="M-8,0 Q-4,-18 0,-26 Q4,-18 8,0Z" fill="#ffeb3b"/></g><path d="M-22,2 L22,-4 M-22,-4 L22,2" stroke="#5d4037" stroke-width="5"/>`;
 const bird=`<g class="ms-flap"><path d="M-14,0 Q-7,-10 0,0 Q7,-10 14,0" stroke="#5d4037" stroke-width="4" fill="none"/></g>`;
 const home=`<rect width="400" height="250" fill="url(#msSky)"/>${P(200,200,1.6,G.house('#ffe0b2'))}<rect y="198" width="400" height="52" fill="#a5d6a7"/>`;
+const PIC={'駭':G.emo(["#fff3e0", "#ffe0b2"],[["😱", 200, 110, 100, "ms-shake"], ["⚡", 90, 70, 50, "ms-tw"], ["⚡", 310, 70, 50, "ms-tw", 0, 0.5]],"驚駭"),
+ '疤':G.emo(["#e3f2fd", "#bbdefb"],[["👴", 200, 110, 110, "ms-bob", "爺爺"], ["🩹", 285, 75, 40, "ms-pulse"]],"臉上的疤痕"),
+ '痕':G.emo(["#e8f5e9", "#c8e6c9"],[["🐾", 110, 140, 56, "ms-pulse"], ["🐾", 200, 110, 56, "ms-pulse", 0, 0.4], ["🐾", 290, 80, 56, "ms-pulse", 0, 0.8]],"足跡、痕跡"),
+ '罐':G.emo(["#fce4ec", "#f8bbd0"],[["🥫", 150, 115, 70, "ms-shake"], ["🥫", 250, 115, 70, "ms-shake", 0, 0.25], ["🐦", 200, 45, 40, "ms-fly"]],"鐵罐咚咚響"),
+ '傾':G.emo(["#90a4ae", "#455a64"],[["🌧️", 200, 70, 90, "ms-bob"], ["💧", 140, 150, 34, "ms-fall"], ["💧", 200, 150, 34, "ms-fall", 0, 0.5], ["💧", 260, 150, 34, "ms-fall", 0, 1]],"大雨傾盆而下"),
+ '寮':G.emo(["#fffde7", "#fff59d"],[["🛖", 200, 110, 110, "ms-bob", "獵寮"], ["🌧️", 320, 50, 46, "ms-bob"]],"獵寮"),
+ '營':G.emo(["#37474f", "#263238"],[["🔥", 200, 115, 100, "ms-pulse"], ["⛺", 85, 125, 70, "ms-bob"], ["🌟", 320, 50, 34, "ms-tw"]],"營火"),
+ '崇':G.emo(["#fff3e0", "#ffe0b2"],[["👴", 140, 110, 90, "ms-bob", "爺爺"], ["👦", 270, 130, 70, "ms-hop", "我"], ["🤩", 290, 55, 40, "ms-pulse"]],"崇拜"),
+ '奄':G.emo(["#e3f2fd", "#bbdefb"],[["🐻", 200, 120, 90, "ms-pulse", "小黑熊"], ["💫", 265, 55, 40, "ms-tw"]],"奄奄一息"),
+ '翼':G.emo(["#e8f5e9", "#c8e6c9"],[["🧒", 150, 120, 80, "ms-bob", "我"], ["🐻", 240, 115, 50, "ms-bob", "小黑熊"], ["🪶", 320, 60, 40, "ms-fall"]],"小心翼翼"),
+ '禱':G.emo(["#fce4ec", "#f8bbd0"],[["🙏", 200, 110, 100, "ms-pulse"], ["✨", 100, 60, 40, "ms-tw"], ["✨", 300, 60, 40, "ms-tw", 0, 0.6]],"祈禱"),
+ '吼':G.emo(["#ede7f6", "#d1c4e9"],[["🐻", 140, 120, 100, "ms-shake", "黑熊媽媽"], ["📢", 285, 90, 60, "ms-pulse"]],"巨大的吼聲"),
+ '嚨':G.emo(["#fffde7", "#fff59d"],[["🗣️", 200, 110, 100, "ms-pulse"], ["🎵", 305, 70, 40, "ms-tw"]],"清清喉嚨")};
 return {id:'5-11',
 chapters:[
 {name:'第一章　課文〈與達駭黑熊走入山林〉',short:'課文',intro:'小男孩跟著布農族的獵人爺爺上山打獵。爺爺為什麼叫做「達駭黑熊」？他們在山上遇到了什麼事？我們一起走進山林！',pages:[
@@ -2072,19 +2085,19 @@ chapters:[
  B.quiz({q:'奶奶說的「真正的收穫」是什麼？',opts:['救了小黑熊','獵到很多獵物','學會唱歌'],a:0,ex:'這才是真正的收穫，因為你救了小黑熊！'}),
 ]},
 {name:'第二章　生字教室',short:'生字',intro:'一起認識這一課的生字！',pages:[
- B.char({c:'駭',z:'ㄏㄞˋ',bu:'馬',n:16,how:'驚駭的駭，很吃驚的意思。',w:['驚駭','駭人'],s:'大家都叫他達駭黑熊。',pic:forest+P(200,226,1.2,grandpa())}),
- B.char({c:'疤',z:'ㄅㄚ',bu:'疒',n:9,how:'疤痕的疤。',w:['疤痕','傷疤'],s:'爺爺臉上有一道疤痕。',pic:forest+P(200,226,1.2,grandpa())}),
- B.char({c:'痕',z:'ㄏㄣˊ',bu:'疒',n:11,how:'痕跡的痕。',w:['疤痕','痕跡'],s:'臉上的疤痕是黑熊抓傷的。',tip:'疤和痕都有病字旁，和受傷有關。',pic:forest+P(200,226,1.2,grandpa())}),
- B.char({c:'罐',z:'ㄍㄨㄢˋ',bu:'缶',n:24,how:'鐵罐的罐。',w:['鐵罐','罐頭'],s:'鐵罐咚咚作響。',pic:millet}),
- B.char({c:'傾',z:'ㄑㄧㄥ',bu:'人',n:13,how:'傾盆大雨的傾。',w:['傾盆','傾聽'],s:'大雨傾盆而下。',pic:storm}),
- B.char({c:'寮',z:'ㄌㄧㄠˊ',bu:'宀',n:15,how:'獵寮的寮，簡陋的小屋。',w:['獵寮','工寮'],s:'獵寮是獵人在山裡臨時的家。',pic:hut+P(200,200,1.3,fire)}),
- B.char({c:'營',z:'ㄧㄥˊ',bu:'火',n:17,how:'營火的營。',w:['營火','露營'],s:'我們窩在營火旁。',pic:hut+P(200,200,1.3,fire)}),
- B.char({c:'崇',z:'ㄔㄨㄥˊ',bu:'山',n:11,how:'崇拜的崇。',w:['崇拜','崇高'],s:'我對爺爺充滿崇拜的心情。',pic:forest+P(200,226,1.2,grandpa({pose:'hips'}))}),
- B.char({c:'奄',z:'ㄧㄢˇ',bu:'大',n:8,how:'奄奄一息的奄。',w:['奄奄一息'],s:'小黑熊已經奄奄一息。',tip:'奄奄一息：只剩下微弱的一口氣。',pic:storm+P(230,206,.6,bear(1))}),
- B.char({c:'翼',z:'ㄧˋ',bu:'羽',n:17,how:'小心翼翼的翼。',w:['小心翼翼','機翼'],s:'我小心翼翼的背{ㄅㄟ}起小黑熊。',pic:forest+P(200,214,.6,bear(1))}),
- B.char({c:'禱',z:'ㄉㄠˇ',bu:'示',n:19,how:'祈禱的禱。',w:['祈禱','禱告'],s:'爺爺向上天祈禱。',tip:'祈和禱都是示字旁，和祈求神明有關。',pic:hut+P(200,226,1.1,grandpa({pose:'up'}))}),
- B.char({c:'吼',z:'ㄏㄡˇ',bu:'口',n:7,how:'吼叫的吼。',w:['吼聲','大吼'],s:'遠處傳來巨大的吼聲。',pic:forest+P(200,210,1.4,bear(1))}),
- B.char({c:'嚨',z:'ㄌㄨㄥˊ',bu:'口',n:19,how:'喉嚨的嚨。',w:['喉嚨'],s:'爺爺清了清喉嚨。',pic:forest+P(200,226,1.2,grandpa())}),
+ B.char({c:'駭',z:'ㄏㄞˋ',bu:'馬',n:16,how:'驚駭的駭，很吃驚的意思。',w:['驚駭','駭人'],s:'大家都叫他達駭黑熊。',pic:PIC['駭']}),
+ B.char({c:'疤',z:'ㄅㄚ',bu:'疒',n:9,how:'疤痕的疤。',w:['疤痕','傷疤'],s:'爺爺臉上有一道疤痕。',pic:PIC['疤']}),
+ B.char({c:'痕',z:'ㄏㄣˊ',bu:'疒',n:11,how:'痕跡的痕。',w:['疤痕','痕跡'],s:'臉上的疤痕是黑熊抓傷的。',tip:'疤和痕都有病字旁，和受傷有關。',pic:PIC['痕']}),
+ B.char({c:'罐',z:'ㄍㄨㄢˋ',bu:'缶',n:24,how:'鐵罐的罐。',w:['鐵罐','罐頭'],s:'鐵罐咚咚作響。',pic:PIC['罐']}),
+ B.char({c:'傾',z:'ㄑㄧㄥ',bu:'人',n:13,how:'傾盆大雨的傾。',w:['傾盆','傾聽'],s:'大雨傾盆而下。',pic:PIC['傾']}),
+ B.char({c:'寮',z:'ㄌㄧㄠˊ',bu:'宀',n:15,how:'獵寮的寮，簡陋的小屋。',w:['獵寮','工寮'],s:'獵寮是獵人在山裡臨時的家。',pic:PIC['寮']}),
+ B.char({c:'營',z:'ㄧㄥˊ',bu:'火',n:17,how:'營火的營。',w:['營火','露營'],s:'我們窩在營火旁。',pic:PIC['營']}),
+ B.char({c:'崇',z:'ㄔㄨㄥˊ',bu:'山',n:11,how:'崇拜的崇。',w:['崇拜','崇高'],s:'我對爺爺充滿崇拜的心情。',pic:PIC['崇']}),
+ B.char({c:'奄',z:'ㄧㄢˇ',bu:'大',n:8,how:'奄奄一息的奄。',w:['奄奄一息'],s:'小黑熊已經奄奄一息。',tip:'奄奄一息：只剩下微弱的一口氣。',pic:PIC['奄']}),
+ B.char({c:'翼',z:'ㄧˋ',bu:'羽',n:17,how:'小心翼翼的翼。',w:['小心翼翼','機翼'],s:'我小心翼翼的背{ㄅㄟ}起小黑熊。',pic:PIC['翼']}),
+ B.char({c:'禱',z:'ㄉㄠˇ',bu:'示',n:19,how:'祈禱的禱。',w:['祈禱','禱告'],s:'爺爺向上天祈禱。',tip:'祈和禱都是示字旁，和祈求神明有關。',pic:PIC['禱']}),
+ B.char({c:'吼',z:'ㄏㄡˇ',bu:'口',n:7,how:'吼叫的吼。',w:['吼聲','大吼'],s:'遠處傳來巨大的吼聲。',pic:PIC['吼']}),
+ B.char({c:'嚨',z:'ㄌㄨㄥˊ',bu:'口',n:19,how:'喉嚨的嚨。',w:['喉嚨'],s:'爺爺清了清喉嚨。',pic:PIC['嚨']}),
  B.quiz({q:'小挑戰：「大雨（　）盆而下」，要填哪個字？',big:'大雨（　）盆而下',opts:['傾','頃','領'],a:0,ex:'傾盆：好像把盆子倒過來一樣，雨下得很大。'}),
 ]},
 {name:'第三章　修辭教室：寫出生動的山林',short:'修辭',intro:'作者讓我們「聽見」鐵罐聲，「看見」滿天星星，還把山林比成一本書！',pages:[
@@ -2245,6 +2258,8 @@ function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));sho
 const G={};
 G.P=(x,y,s,content,o)=>{o=o||{};return `<g class="${o.cls||''}" ${o.style?`style="${o.style}"`:''}><g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${content}</g>${o.lab?G.label(x+(o.lx||0),y+(o.ly==null?16:o.ly),o.lab):''}</g>`};
 G.st=(k,inner,tag)=>`<g class="st" data-k="${k}">${inner}</g>`;
+G.emo=(bg,items,word,sub)=>{const B2=Array.isArray(bg)?`<defs><linearGradient id="eg${bg[0].slice(1)}${bg[1].slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="250" fill="url(#eg${bg[0].slice(1)}${bg[1].slice(1)})"/>`:bg;
+ return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}"><text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text></g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
 G.label=(x,y,t,o)=>{o=o||{};const w=[...t].length*15+16;return `<g><rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" fill="${o.bg||'#fff'}" stroke="${o.c||'#6b4423'}" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="${o.tc||'#3b2010'}">${esc(t)}</text></g>`};
 G.bubble=(x,y,w,lines,tx,ty,o)=>{o=o||{};const fs=o.fs||17,lh=fs+5,h=lines.length*lh+14;
  const tail=o.think?`<circle cx="${(x+tx)/2}" cy="${(y+h+ty)/2}" r="5" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="3" fill="#fff" stroke="#555" stroke-width="2"/>`:`<path d="M${x-10},${y+h-2} L${tx},${ty} L${x+10},${y+h-2}Z" fill="#fff" stroke="#555" stroke-width="2"/>`;
@@ -2484,7 +2499,7 @@ B.char=o=>{
  return {t:'char',title:`生字「${PL(o.c)}」`,stage,panel,steps,endWait:900}};
 /* 考考你：唸題目、唸選項，停 2 秒，再說答案 */
 B.quiz=o=>{
- const stage=o.pic?`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${o.pic}</svg>`:o.big?`<div class="ms-center"><div class="ms-qbig">${R(o.big)}</div></div>`:`<div class="ms-center"><div class="ms-seal" style="transform:none">？</div><div class="ms-done">${R('想一想')}</div></div>`;
+ const stage=o.pic?`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${o.pic}</svg>`:o.big?`<div class="ms-center"><div class="ms-qbig">${R(o.big)}</div></div>`:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${G.emo(['#fff8e1','#ffe0b2'],[['🤔',200,110,110,'ms-bob'],['❓',85,60,50,'ms-tw'],['❓',315,65,46,'ms-tw',0,.6],['💡',315,165,44,'ms-pulse',0,1],['✏️',85,165,40,'ms-hop',0,.3]],'想一想')}</svg>`;
  const panel=`<div class="ms-gu" style="text-align:center"><span class="ms-lb">考考你</span><div class="ms-row ms-qtext">${R(o.q)}</div><div class="ms-opts">${o.opts.map((x,k)=>`<span data-o="${k}"><i>${k+1}</i>${R(x)}</span>`).join('')}</div></div><div class="ms-note ms-ex" style="visibility:hidden;color:#1b5e20">${R(o.ex||'')}</div>`;
  const steps=[{s:'考考你：'+(o.say||o.q)}];
  o.opts.forEach((x,k)=>steps.push({s:`第${k+1}個，${x}`,fn:()=>{qa('.ms-opts span',ov).forEach(e=>e.classList.toggle('cur',+e.dataset.o===k))}}));
@@ -2648,6 +2663,14 @@ body.zy-off #msOv rt{display:none}
 #msOv .st.on .ms-draw,#msOv .ms-draw.on{animation:msDraw 1.4s ease-out forwards}
 @keyframes msDraw{to{stroke-dashoffset:0}}
 #msOv .ms-upDown{animation:msUD 2s ease-in-out infinite}
+#msOv .ms-shake{animation:msShake .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#msOv .ms-pulse{animation:msPls 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#msOv .ms-fall{animation:msFall 2.2s ease-in infinite}
+#msOv .ms-sway{animation:msSway 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes msShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-3deg)}75%{transform:translateX(4px) rotate(3deg)}}
+@keyframes msPls{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes msFall{0%{transform:translateY(-60px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+@keyframes msSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 @keyframes msUD{50%{transform:translateY(-40px)}}
 #dTeach{animation:msPulse 1.3s infinite;box-shadow:0 0 0 3px #ffd54a;font-size:1.08em}
 `;
@@ -2749,6 +2772,32 @@ function close(){
 }
 W.MS={open,close};
 D.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#dTeach');if(b){e.preventDefault();e.stopPropagation();open()}},true);
+})();
+
+/* ===== 名師教室：文字太多時自動縮小，不會被遮住 ===== */
+(function(){let busy=0;
+ function fit(){busy=0;document.querySelectorAll('#msOv .ms-right').forEach(box=>{const kids=[...box.children];if(!kids.length)return;kids.forEach(e=>e.style.zoom='');
+  for(let n=0;n<4;n++){if(box.scrollHeight<=box.clientHeight+3)break;const cur=parseFloat(kids[0].style.zoom||1);const f=Math.max(.55,cur*(box.clientHeight-6)/box.scrollHeight);if(f>=cur-.005)break;kids.forEach(e=>e.style.zoom=f.toFixed(3))}})}
+ function req(){if(!busy){busy=1;requestAnimationFrame(()=>setTimeout(fit,40))}}
+ addEventListener('resize',req);
+ new MutationObserver(m=>{if(m.some(r=>!(r.target.closest&&r.target.closest('.ms-right')&&r.type==='attributes'&&r.attributeName==='style')))req()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+})();
+
+</script>
+<script>
+/* ===== 自動縮放：題目一定完整顯示，不需要往下捲 ===== */
+(function(){
+  const MIN=.6;let busy=0;
+  function fit(){busy=0;const sb=[...document.querySelectorAll('#app .screen .stagebody')].pop();if(!sb)return;
+    const kids=[...sb.children].filter(e=>!e.classList.contains('dockbar'));if(!kids.length)return;
+    kids.forEach(e=>e.style.zoom='');
+    for(let n=0;n<3;n++){const over=sb.scrollHeight-sb.clientHeight;if(over<=4)break;
+      const cur=parseFloat(kids[0].style.zoom||1);const f=Math.max(MIN,cur*(sb.clientHeight-8)/sb.scrollHeight);
+      if(f>=cur-.005)break;kids.forEach(e=>e.style.zoom=f.toFixed(3))}}
+  function req(){if(!busy){busy=1;requestAnimationFrame(()=>setTimeout(fit,30))}}
+  addEventListener('resize',req);
+  const go=()=>{const app=document.getElementById('app');if(!app)return setTimeout(go,200);new MutationObserver(req).observe(app,{childList:true,subtree:true,characterData:true});req()};go();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(req);
 })();
 
 </script>
