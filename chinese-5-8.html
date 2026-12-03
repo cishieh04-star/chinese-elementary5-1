@@ -573,19 +573,22 @@ const IC={
 
 /* ================= 故事資料（白話） ================= */
 const M8_STORY=[
- {sc:'village',L:['在巴基斯坦西北部的一個小村落，住著一個女孩，名叫馬拉拉。','當地大部分的女孩，都沒有機會上學。']},
- {sc:'school',L:['馬拉拉很幸運，可以去學校讀書。','因為她的爸爸是一位詩人、校長，也是社會運動家，他沒有輕視女性的觀念。']},
- {sc:'closed',L:['二〇〇八年，馬拉拉十一歲的時候，恐怖組織霸占了她的家鄉。','他們宣布：不准女孩上學，也不讓婦女出去工作。','馬拉拉覺得這樣很不公平。']},
- {sc:'protest',L:['馬拉拉和爸爸認為這樣的要求不合理，','所以參加了許多抗議活動，也發表演講。']},
- {sc:'blog',L:['二〇〇九年，馬拉拉在英國廣播公司的網站上，','開始記錄被控制的生活，讓全世界了解恐怖組織的暴行。']},
- {sc:'bus',L:['二〇一二年，一件不幸的事情發生了。','有人攔下馬拉拉搭乘的校車，對她開槍，馬拉拉受了重傷，生命垂危。','原來，恐怖組織想讓這個為自己爭取受教權的女孩不再發聲。']},
- {sc:'hospital',L:['這件事引起全世界的關注，馬拉拉被緊急送到英國救治，','她很幸運的活了下來。']},
- {sc:'recover',L:['康復後的馬拉拉，不但沒有放棄，','反而更努力的為女孩爭取受教育的權利。']},
- {sc:'speech',L:['二〇一三年，馬拉拉受邀在聯合國大會上演講。','她說：我站在這裡，是為了替那些無法發聲的人說話。']},
- {sc:'quote',L:['她還說：一個孩子、一位老師、一本書和一枝筆，就可以改變這個世界。','這段話震撼了所有人，馬拉拉也因此被稱為「全世界最勇敢的女孩」。']},
- {sc:'fund',L:['馬拉拉和爸爸成立了馬拉拉基金會，','用實際的行動，幫助窮困的女孩上學。']},
- {sc:'nobel',sfx:'fanfare',L:['二〇一四年，十七歲的馬拉拉得到了諾貝爾和平獎，','是有史以來最年輕的得主。']},
- {sc:'courage',sfx:'bell',L:['什麼是勇敢？沒有恐懼，不害怕，就是勇敢嗎？','馬拉拉心裡也會害怕，但她還是願意為了信念前進。','就算害怕，也要為女孩爭取受教權，站出來為沒機會學習的女孩發聲，這才是真正的勇敢。']},
+ {sc:'village',L:['巴基斯坦有個小村落，|wind','住著一個女孩，叫馬拉拉。|pop','那裡的女孩，','大部分都不能上學。|sigh']},
+ {sc:'school',L:['馬拉拉很幸運，|sparkle','可以去學校讀書。|bell','她的爸爸是詩人，也是校長，','他不會看不起女生。|heart']},
+ {ask:'恐怖組織來了，女孩們還能上學嗎？',L:['想一想：恐怖組織來了，女孩們還能上學嗎？']},
+ {sc:'closed',L:['二〇〇八年，馬拉拉十一歲。','恐怖組織霸占了她的家鄉！|drum','他們說：不准女孩上學！|gasp','也不准婦女出去工作。','馬拉拉覺得好不公平。|beat'],tag:'女孩還能上學嗎？'},
+ {sc:'protest',L:['馬拉拉和爸爸覺得不合理，|beat','他們參加抗議活動，|clap','還站出來演講。|cheer'],tag:'女孩還能上學嗎？'},
+ {sc:'blog',L:['二〇〇九年，','馬拉拉在網路上寫日記，|tick','記錄被控制的生活，','讓全世界知道真相。|tada']},
+ {ask:'站出來說話的馬拉拉，會遇到什麼危險？',L:['想一想：站出來說話的馬拉拉，會遇到什麼危險？']},
+ {sc:'bus',L:['二〇一二年，不幸的事發生了。|beat','有人攔下馬拉拉的校車，|gasp','對她開槍！|drum','馬拉拉受了重傷。|sigh','壞人想讓她不再說話。'],tag:'會遇到什麼危險？'},
+ {sc:'hospital',L:['全世界都在關心她。|heart','她被送到英國急救，|whoosh','很幸運的活了下來！|tada'],tag:'會遇到什麼危險？'},
+ {ask:'受了重傷的馬拉拉，會放棄嗎？',L:['想一想：受了重傷的馬拉拉，會放棄嗎？']},
+ {sc:'recover',L:['康復後，馬拉拉沒有放棄，|beat','反而更努力，','幫女孩爭取上學的權利！|cheer'],tag:'馬拉拉會放棄嗎？'},
+ {sc:'speech',L:['二〇一三年，|bell','馬拉拉在聯合國演講。|clap','她說：','「我要替不能說話的人說話。」|beat'],tag:'馬拉拉會放棄嗎？'},
+ {sc:'quote',L:['她還說：','「一個孩子、一位老師，|pop','一本書和一枝筆，|pop','就能改變世界！」|tada','她被稱為「全世界最勇敢的女孩」。|cheer'],tag:'馬拉拉會放棄嗎？'},
+ {sc:'fund',L:['馬拉拉和爸爸成立基金會，|heart','幫助窮困的女孩上學。|bell'],tag:'馬拉拉會放棄嗎？'},
+ {sc:'nobel',sfx:'fanfare',L:['二〇一四年，馬拉拉十七歲，','得到了諾貝爾和平獎！|tada','她是最年輕的得獎人。|cheer'],tag:'馬拉拉會放棄嗎？'},
+ {sc:'courage',sfx:'bell',L:['什麼是勇敢？','是一點都不害怕嗎？|question','馬拉拉也會害怕，|beat','但她還是勇敢前進。','為別人站出來發聲，|heart','這才是真正的勇敢！|tada']}
 ];
 function scene(p,cls){return svg(SC[p.sc](p.arg),cls)}
 const CLS=[],ORIGINAL=[];
@@ -717,10 +720,41 @@ function buildCourse(){
  return P;
 }
 function ptitle(pg){switch(pg.t){
- case'title':return CH[pg.ch];case'story':return pg.p.L[0].replace(/[「」]/g,'').slice(0,14);
+ case'title':return CH[pg.ch];case'story':return pg.p.ask?'想一想':String(pg.p.L[0]).split('|')[0].replace(/[「」]/g,'').slice(0,14);
  case'slips':return pg.mode==='intro'?'三國演義的原文':'原文再唸一次';case'sent':return ORIGINAL[pg.i];
  case'word':return `「${pg.w[0]}」是什麼意思`;case'char':return `生字「${pg.g[0]}」`;case'zhi':return pg.z.q||pg.z.c||(pg.z.k==='sum'?'空城計整理':pg.z.L[0].slice(0,14));}}
 const zmark=(c,extra)=>c.replace('之',`<span class="zbox" id="zb">之</span><span id="za">${extra||''}</span>`);
+
+/* ===== 新版名師教室：一次一句、想一想、音效 ===== */
+function xsfx(n){try{switch(n){
+ case'toot':[[587,0],[740,0],[587,.55],[740,.55]].forEach(([f,w])=>tone(f,.45,'triangle',.11,w));break;
+ case'cough':noise(.12,.45,0,500,1.5);noise(.14,.4,.22,450,1.5);break;
+ case'sparkle':[1568,1760,2093,2349,2637].forEach((f,i)=>tone(f,.25,'sine',.06,i*.07));break;
+ case'drop':tone(900,.25,'sine',.14,0,300);tone(700,.25,'sine',.12,.2,250);break;
+ case'tick':tone(1200,.05,'square',.04);break;
+ case'blip':{const n=[523,587,659,698,784,880][Math.floor(Math.random()*6)];tone(n,.12,'sine',.07);tone(n*1.5,.12,'sine',.05,.06)}break;
+ case'heart':[392,494,587].forEach(f=>tone(f,.9,'sine',.07));break;
+ case'wind':noise(1.4,.22,0,600,.4);break;
+ case'tada':[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.09));tone(1047,.5,'triangle',.13,.3);break;
+ case'drum':for(let i=0;i<8;i++)noise(.05,.25,i*.06,200,1);break;
+ case'sigh':tone(420,.7,'sine',.1,0,230);break;
+ case'creak':tone(170,.4,'sawtooth',.05,0,240);tone(200,.35,'sawtooth',.05,.45,150);break;
+ case'cheer':for(let i=0;i<10;i++)tone(700+Math.random()*700,.12,'triangle',.05,i*.07);noise(.6,.12,0,2500,.5);break;
+ case'gasp':tone(300,.18,'sine',.12,0,700);break;
+ case'beat':[0,.18,.7,.88].forEach(w=>tone(90,.12,'sine',.25,w));break;
+ case'question':tone(523,.15,'sine',.12);tone(659,.15,'sine',.12,.15);tone(880,.3,'sine',.12,.3,988);break;
+ case'twinkle':[1319,1568,1319,1760].forEach((f,i)=>tone(f,.2,'sine',.06,i*.12));break;
+ default:sfx(n)}}catch(e){}}
+function xLines(L){const out=[];L.forEach(x=>{const [t,s]=String(x).split('|');out.push({t,s})});return out}
+const XCSS=document.createElement('style');XCSS.textContent=`.tbox.xfocus{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:4.2em}
+.tbox.xfocus>span{display:none;font-size:clamp(22px,min(6vw,5vh),36px);line-height:1.7;background:none!important}
+.tbox.xfocus>span.now{display:block;animation:xIn .45s cubic-bezier(.2,1.4,.4,1)}
+.xdots{display:flex;gap:7px;justify-content:center;margin-top:8px}.xdots i{width:13px;height:13px;border-radius:50%;background:#e0c98f;display:block}.xdots i.on{background:#c0392b}
+.xwrap{display:flex;flex-direction:column;width:100%;height:100%}.xwrap>.xsc{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}.xwrap>.xsc>svg{width:100%;height:100%}
+.xqtag{flex:0 0 auto;margin:36px auto 2px;background:#1565c0;color:#fff;border:3px solid #fff;border-radius:999px;padding:3px 16px;font-size:clamp(15px,min(4.2vw,3.4vh),24px);font-weight:900;white-space:nowrap;max-width:92%;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.xask{font-size:min(30vw,150px);animation:xBob 1.6s ease-in-out infinite}
+@keyframes xIn{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}@keyframes xBob{50%{transform:translateY(-10px) rotate(-4deg)}}`;document.head.appendChild(XCSS);
+
 function classroom(start){
  const P=buildCourse();let i=start||0;
  const firstOf=ch=>P.findIndex(p=>p.ch===ch);
@@ -736,8 +770,19 @@ function classroom(start){
    bind=()=>main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{i=firstOf(+b.dataset.go);render()});
   }
   else if(pg.t==='story'){
-   const p=pg.p;stage=scene(p);right=tb(p.L);if(p.sfx)setTimeout(()=>sfx(p.sfx),100);
-   items=[...readL(p.L),{wait:900}];
+   const p=pg.p;
+   if(p.ask){
+    stage=`<div class="center" style="background:linear-gradient(#e3f2fd,#bbdefb);width:100%;height:100%"><div class="xask">🤔</div><div style="font-size:min(10vw,44px)">❓ 👂 💭</div></div>`;
+    right=`<div class="tbox xfocus"><div style="color:#1565c0;font-size:clamp(22px,min(6vw,5vh),36px);line-height:1.6">想一想：${p.ask}</div><div style="color:#c0392b;font-size:.8em;margin-top:8px">答案就在後面的故事裡，仔細聽喔！</div></div>`;
+    items=[{say:'想一想：'+p.ask,start:()=>xsfx('question')},{wait:2000}];
+   }else{
+    const LL=xLines(p.L);
+    stage=p.tag?`<div class="xwrap"><div class="xqtag">❓ ${p.tag}</div><div class="xsc">${scene(p)}</div></div>`:scene(p);
+    right=`<div class="tbox xfocus">${LL.map((x,k)=>`<span data-k="${k}" class="${k===0?'now':''}">${x.t}</span>`).join('')}<div class="xdots">${LL.map((x,k)=>`<i data-k="${k}" class="${k===0?'on':''}"></i>`).join('')}</div></div>`;
+    if(p.sfx)setTimeout(()=>sfx(p.sfx),100);
+    items=LL.map((x,k)=>({say:x.t,gap:170,start:()=>{main.querySelectorAll('.tbox.xfocus>span').forEach(e=>e.classList.toggle('now',+e.dataset.k===k));main.querySelectorAll('.xdots i').forEach(e=>e.classList.toggle('on',+e.dataset.k<=k));xsfx(x.s||(k?'blip':''))}}));
+    items.push({wait:500});
+   }
   }
   else if(pg.t==='slips'){
    stage=`<div class="slips" style="background:#5b3a1c;width:100%">${ORIGINAL.map((s,k)=>`<div data-k="${k}">${s}</div>`).join('')}</div>`;

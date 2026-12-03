@@ -606,19 +606,22 @@ IC.lamp=(ch,lit)=>IC.camp(ch,lit);IC.book=(ok)=>IC.peak(ok);IC.flag=(ch)=>IC.cam
 
 /* ================= 課文導讀（白話） ================= */
 const G9_STORY=[
- {sc:'cross',L:['遇到困難時，你會勇敢面對，還是選擇逃避？','遇到失敗時，你會奮戰再起，還是宣告放棄？']},
- {sc:'rocky',L:['人生的道路，常常崎嶇不平，甚至困難重重。','只有在每一次挫折中勇往直前，接受考驗，才能磨練出堅強的意志。']},
- {sc:'boxer1',L:['臺灣的拳擊手陳念琴，在二〇一六年，成為臺灣第一位進軍奧運的女子拳擊手。','她滿懷希望，站上巴西里約的奧運舞臺，沒想到卻在十六強就輸了。']},
- {sc:'boxerSad',L:['她比誰都認真練習，所以她比誰都更失落。','這次的挫折讓她陷入低潮，但她慢慢調適心情，接受失敗的事實，並相信自己能東山再起。']},
- {sc:'cancer',L:['她開始全力為東京奧運備戰。正當狀態越來越好時，她卻不幸得到癌症。','治療的副作用讓她的體能變差，但她仍然堅持不斷的訓練。']},
- {sc:'tokyo',L:['雖然最後在八強落敗，但她已經找回當初的自信。']},
- {sc:'medal',sfx:'fanfare',L:['二〇二四年的夏天，她第三度參加奧運，終於在巴黎奧運得到銅牌。','陳念琴屢屢遇到困境，卻能一一克服，把挫折變成前進的動力。']},
- {sc:'cactus',L:['自然界的植物也一樣。沙漠中的仙人掌，為了對抗高溫又缺水的環境，','發展出肥厚的莖來存放水分，葉片也變成針刺的樣子。']},
- {sc:'tree',L:['有些落葉樹為了適應低溫，會在秋冬時節落葉，減少樹葉消耗養分，','把能量存起來，等到春天，再給予幼芽養分。']},
- {sc:'coconut',L:['椰子樹上的椰子掉下來，常被潮水帶進海裡，漂流好幾個月。','靠著厚厚的外皮保護，就算泡在海水裡也不會腐爛，被沖上沙灘就能生根發芽。']},
- {sc:'plant',L:['植物不能像動物一樣自由移動，環境一改變，生存的衝擊就跟著來了。','植物接受挫折，調適改變自己，所以能在地球上存活超過三十億年。']},
- {sc:'smith',sfx:'bell',L:['義大利科學家伽利略說：生命如鍛造的鐵塊，愈被敲打，愈能發出火花。','挫折來的時候，接受它的敲擊和鍛鍊，用正向的心面對逆境。']},
- {sc:'summit',sfx:'fanfare',L:['從挫折中發現自己的不足，找出解決問題的方法，','就能化危機為轉機，成長茁壯，綻放生命的光彩。']},
+ {sc:'cross',L:['遇到困難時，','你會勇敢面對，還是逃避？|question','遇到失敗時，','你會再站起來，還是放棄？|question']},
+ {sc:'rocky',L:['人生的路，常常崎嶇不平。|wind','在挫折中勇往直前，|whoosh','才能磨練出堅強的意志。|beat']},
+ {ask:'第一次參加奧運，陳念琴會得到獎牌嗎？',L:['想一想：第一次參加奧運，陳念琴會得到獎牌嗎？']},
+ {sc:'boxer1',L:['陳念琴是臺灣的拳擊手。|drum','她是第一位進軍奧運的女子拳擊手！|cheer','她滿懷希望站上奧運，','卻在十六強就輸了。|sigh'],tag:'會得到獎牌嗎？'},
+ {sc:'boxerSad',L:['她比誰都認真練習，','所以比誰都失落。|sigh','可是她慢慢調整心情，','相信自己能東山再起！|tada'],tag:'會得到獎牌嗎？'},
+ {ask:'遇到更大的困難，陳念琴會放棄嗎？',L:['想一想：遇到更大的困難，陳念琴會放棄嗎？']},
+ {sc:'cancer',L:['她開始為東京奧運努力。|drum','狀態越來越好的時候，','她卻得了癌症！|gasp','治療讓她體力變差，|sigh','她還是堅持訓練。|beat'],tag:'陳念琴會放棄嗎？'},
+ {sc:'tokyo',L:['雖然最後在八強輸了，','她找回了當初的自信。|sparkle'],tag:'陳念琴會放棄嗎？'},
+ {sc:'medal',sfx:'fanfare',L:['二〇二四年的夏天，','她第三次參加奧運，|drum','終於在巴黎得到銅牌！|tada','她把挫折，變成前進的力量。|cheer'],tag:'陳念琴會放棄嗎？'},
+ {ask:'植物遇到困難，它們會怎麼做？',L:['想一想：植物遇到困難，它們會怎麼做？']},
+ {sc:'cactus',L:['植物也一樣。|pop','沙漠裡的仙人掌，又熱又缺水。|wind','它長出肥厚的莖來存水，|drop','葉子變成尖尖的刺。|pop'],tag:'植物會怎麼做？'},
+ {sc:'tree',L:['有些樹到了秋冬，|wind','會把葉子落光，','把能量存起來，|tick','等春天給新芽用。|sparkle'],tag:'植物會怎麼做？'},
+ {sc:'coconut',L:['椰子掉進海裡，|drop','漂流好幾個月。|wind','厚厚的外皮保護它，','沖上沙灘就能發芽！|tada'],tag:'植物會怎麼做？'},
+ {sc:'plant',L:['植物不能像動物一樣移動。','環境一改變，就要面對挑戰。|beat','植物調整自己，','在地球上活了三十億年！|tada'],tag:'植物會怎麼做？'},
+ {sc:'smith',sfx:'bell',L:['伽利略說：','「生命像鍛造的鐵塊，|drum','愈被敲打，','愈能發出火花！」|sparkle','挫折來了，用正向的心面對。|heart']},
+ {sc:'summit',sfx:'fanfare',L:['找到自己的不足，','想出解決的方法，|pop','就能把危機變成轉機，|tada','綻放生命的光彩！|sparkle']}
 ];
 function scene(p,cls){return svg(SC[p.sc](p.arg),cls)}
 const CLS=[],ORIGINAL=[];
@@ -753,10 +756,41 @@ function buildCourse(){
  return P;
 }
 function ptitle(pg){switch(pg.t){
- case'title':return CH[pg.ch];case'story':return pg.p.L[0].replace(/[「」]/g,'').slice(0,14);
+ case'title':return CH[pg.ch];case'story':return pg.p.ask?'想一想':String(pg.p.L[0]).split('|')[0].replace(/[「」]/g,'').slice(0,14);
  case'slips':return pg.mode==='intro'?'三國演義的原文':'原文再唸一次';case'sent':return ORIGINAL[pg.i];
  case'word':return `「${pg.w[0]}」是什麼意思`;case'char':return `生字「${pg.g[0]}」`;case'zhi':return pg.z.q||pg.z.c||(pg.z.k==='sum'?'空城計整理':pg.z.L[0].slice(0,14));}}
 const zmark=(c,extra)=>c.replace('之',`<span class="zbox" id="zb">之</span><span id="za">${extra||''}</span>`);
+
+/* ===== 新版名師教室：一次一句、想一想、音效 ===== */
+function xsfx(n){try{switch(n){
+ case'toot':[[587,0],[740,0],[587,.55],[740,.55]].forEach(([f,w])=>tone(f,.45,'triangle',.11,w));break;
+ case'cough':noise(.12,.45,0,500,1.5);noise(.14,.4,.22,450,1.5);break;
+ case'sparkle':[1568,1760,2093,2349,2637].forEach((f,i)=>tone(f,.25,'sine',.06,i*.07));break;
+ case'drop':tone(900,.25,'sine',.14,0,300);tone(700,.25,'sine',.12,.2,250);break;
+ case'tick':tone(1200,.05,'square',.04);break;
+ case'blip':{const n=[523,587,659,698,784,880][Math.floor(Math.random()*6)];tone(n,.12,'sine',.07);tone(n*1.5,.12,'sine',.05,.06)}break;
+ case'heart':[392,494,587].forEach(f=>tone(f,.9,'sine',.07));break;
+ case'wind':noise(1.4,.22,0,600,.4);break;
+ case'tada':[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.09));tone(1047,.5,'triangle',.13,.3);break;
+ case'drum':for(let i=0;i<8;i++)noise(.05,.25,i*.06,200,1);break;
+ case'sigh':tone(420,.7,'sine',.1,0,230);break;
+ case'creak':tone(170,.4,'sawtooth',.05,0,240);tone(200,.35,'sawtooth',.05,.45,150);break;
+ case'cheer':for(let i=0;i<10;i++)tone(700+Math.random()*700,.12,'triangle',.05,i*.07);noise(.6,.12,0,2500,.5);break;
+ case'gasp':tone(300,.18,'sine',.12,0,700);break;
+ case'beat':[0,.18,.7,.88].forEach(w=>tone(90,.12,'sine',.25,w));break;
+ case'question':tone(523,.15,'sine',.12);tone(659,.15,'sine',.12,.15);tone(880,.3,'sine',.12,.3,988);break;
+ case'twinkle':[1319,1568,1319,1760].forEach((f,i)=>tone(f,.2,'sine',.06,i*.12));break;
+ default:sfx(n)}}catch(e){}}
+function xLines(L){const out=[];L.forEach(x=>{const [t,s]=String(x).split('|');out.push({t,s})});return out}
+const XCSS=document.createElement('style');XCSS.textContent=`.tbox.xfocus{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:4.2em}
+.tbox.xfocus>span{display:none;font-size:clamp(22px,min(6vw,5vh),36px);line-height:1.7;background:none!important}
+.tbox.xfocus>span.now{display:block;animation:xIn .45s cubic-bezier(.2,1.4,.4,1)}
+.xdots{display:flex;gap:7px;justify-content:center;margin-top:8px}.xdots i{width:13px;height:13px;border-radius:50%;background:#e0c98f;display:block}.xdots i.on{background:#c0392b}
+.xwrap{display:flex;flex-direction:column;width:100%;height:100%}.xwrap>.xsc{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}.xwrap>.xsc>svg{width:100%;height:100%}
+.xqtag{flex:0 0 auto;margin:36px auto 2px;background:#1565c0;color:#fff;border:3px solid #fff;border-radius:999px;padding:3px 16px;font-size:clamp(15px,min(4.2vw,3.4vh),24px);font-weight:900;white-space:nowrap;max-width:92%;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.xask{font-size:min(30vw,150px);animation:xBob 1.6s ease-in-out infinite}
+@keyframes xIn{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}@keyframes xBob{50%{transform:translateY(-10px) rotate(-4deg)}}`;document.head.appendChild(XCSS);
+
 function classroom(start){
  const P=buildCourse();let i=start||0;
  const firstOf=ch=>P.findIndex(p=>p.ch===ch);
@@ -772,8 +806,19 @@ function classroom(start){
    bind=()=>main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{i=firstOf(+b.dataset.go);render()});
   }
   else if(pg.t==='story'){
-   const p=pg.p;stage=scene(p);right=tb(p.L);if(p.sfx)setTimeout(()=>sfx(p.sfx),100);
-   items=[...readL(p.L),{wait:900}];
+   const p=pg.p;
+   if(p.ask){
+    stage=`<div class="center" style="background:linear-gradient(#e3f2fd,#bbdefb);width:100%;height:100%"><div class="xask">🤔</div><div style="font-size:min(10vw,44px)">❓ 👂 💭</div></div>`;
+    right=`<div class="tbox xfocus"><div style="color:#1565c0;font-size:clamp(22px,min(6vw,5vh),36px);line-height:1.6">想一想：${p.ask}</div><div style="color:#c0392b;font-size:.8em;margin-top:8px">答案就在後面的故事裡，仔細聽喔！</div></div>`;
+    items=[{say:'想一想：'+p.ask,start:()=>xsfx('question')},{wait:2000}];
+   }else{
+    const LL=xLines(p.L);
+    stage=p.tag?`<div class="xwrap"><div class="xqtag">❓ ${p.tag}</div><div class="xsc">${scene(p)}</div></div>`:scene(p);
+    right=`<div class="tbox xfocus">${LL.map((x,k)=>`<span data-k="${k}" class="${k===0?'now':''}">${x.t}</span>`).join('')}<div class="xdots">${LL.map((x,k)=>`<i data-k="${k}" class="${k===0?'on':''}"></i>`).join('')}</div></div>`;
+    if(p.sfx)setTimeout(()=>sfx(p.sfx),100);
+    items=LL.map((x,k)=>({say:x.t,gap:170,start:()=>{main.querySelectorAll('.tbox.xfocus>span').forEach(e=>e.classList.toggle('now',+e.dataset.k===k));main.querySelectorAll('.xdots i').forEach(e=>e.classList.toggle('on',+e.dataset.k<=k));xsfx(x.s||(k?'blip':''))}}));
+    items.push({wait:500});
+   }
   }
   else if(pg.t==='slips'){
    stage=`<div class="slips" style="background:#5b3a1c;width:100%">${ORIGINAL.map((s,k)=>`<div data-k="${k}">${s}</div>`).join('')}</div>`;
